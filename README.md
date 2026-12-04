@@ -1,131 +1,132 @@
 # Dengue Forecasting in Brazil
 
-**Time-series forecasting | Deep learning | Climate covariates | Ensemble learning**
+**Time-series forecasting · Deep learning · Climate covariates · Ensemble learning**
 
-This repository contains an experimental study of monthly dengue case forecasting across five Brazilian states (AM, BA, GO, RS and SP), using dengue counts and climate variables. The supplied modelling scripts implement LSTM, Transformer and DLinear approaches, alongside pairwise and stacked ensemble experiments.
+This repository explores monthly dengue case forecasting across five Brazilian states (AM, BA, GO, RS and SP), using dengue counts and climate variables. The original modelling scripts include LSTM, Transformer and DLinear approaches, plus pairwise and stacked ensemble experiments.
 
-> **Reproducibility note:** The original analysis scripts and supplied metric CSVs have been retained. This repository upgrade adds documentation, dependency guidance, data checks and visual summaries. It does not silently retrain models or claim that the existing metrics have been independently reproduced. The prediction files and all raw source datasets needed to rerun every experiment were not included in the uploaded repository archive.
+> **Reproducibility status:** The original modelling scripts and recorded metric CSVs are retained. This repository documents the available data and workflow, adds validation and result summaries, and identifies missing inputs required for full reproduction. The saved model metrics have not been independently regenerated as part of this documentation update.
 
 ## Research questions
 
 1. How do monthly dengue case patterns vary across the five included states?
-2. How do the supplied LSTM, Transformer and DLinear results compare by state?
-3. Do ensemble approaches provide a useful avenue for combining model predictions?
+2. How do the recorded LSTM, Transformer and DLinear metrics compare within each state?
+3. Do pairwise and stacked ensemble approaches offer a useful way to combine model predictions?
 4. How are the included climate variables associated with dengue counts at contemporaneous and lagged time points?
 
-These are exploratory research questions. Correlation does not establish causation, and the results should not be interpreted as operational public-health forecasts without further validation.
+These are exploratory questions. Correlation does not establish causation, and the models should not be interpreted as operational public-health forecasts without external validation.
 
-## Dataset included
+## Dataset
 
-`Brazil_Final_Dataset.csv` contains 600 rows and six columns:
+The included `Brazil_Final_Dataset.csv` has 600 rows and six columns:
 
-| Field | Description |
+| Variable | Description |
 |---|---|
-| `state` | State abbreviation |
-| `year_month` | Monthly date |
-| `dengue_cases` | Dengue case count |
-| `temperature` | Temperature measure (source/unit should be documented) |
-| `humidity` | Humidity measure (source/unit should be documented) |
-| `precipitation` | Precipitation measure (source/unit should be documented) |
+| `state` | Brazilian state abbreviation |
+| `year_month` | Monthly observation date |
+| `dengue_cases` | Recorded dengue case count |
+| `temperature` | Temperature measure; source and unit need confirmation |
+| `humidity` | Humidity measure; source and unit need confirmation |
+| `precipitation` | Precipitation measure; source and unit need confirmation |
 
-The included file covers 5 states and 120 monthly periods per state, from January 2015 through December 2024. Confirm the original source, case definition, climate-data units, missing-data handling and aggregation method before treating this as a fully documented public dataset.
+The file contains five states and 120 monthly observations per state, covering January 2015–December 2024. Before interpreting the data as a fully documented research dataset, confirm the original data sources, case definition, measurement units, spatial aggregation, missing-data handling and redistribution permissions.
 
-### Existing metric files
+## Models and analyses
 
-The repository includes `lstm_metrics.csv`, `transformer_metrics.csv` and `dlinear_metrics.csv`, each with RMSE and MAE by state. These are **previously saved outputs supplied with the project**. Their evaluation dates, exact prediction generation procedure and aggregation details are not encoded in the CSV files. They are therefore presented as recorded results, not independently verified results.
+- **LSTM:** recurrent neural network for temporal dependencies.
+- **Transformer:** attention-based sequence model.
+- **DLinear:** decomposition-based linear forecasting architecture.
+- **Ensembles:** pairwise and three-model stacking experiments.
+- **Lagged correlation:** climate/dengue Pearson correlations at lags 0–3 months.
+- **Sensitivity analysis:** comparison under the observation-exclusion scenario encoded in the original script.
 
-The charts in `results/figures/` visualise these supplied metrics. Lowest recorded RMSE by state is summarised in `results/tables/lowest_recorded_rmse_by_state.csv`. Model comparisons across states should be interpreted carefully because case-count scales differ substantially between states.
+The original scripts remain at the repository root to avoid breaking relative file paths. See [methodology](docs/METHODOLOGY.md) and [reproducibility notes](docs/REPRODUCIBILITY.md).
 
-## Repository contents
+## Recorded baseline metrics
+
+The repository contains `lstm_metrics.csv`, `transformer_metrics.csv` and `dlinear_metrics.csv`, reporting RMSE and MAE by state. The CSV files do not identify the evaluation dates, forecast horizon, prediction rows or full metric-generation procedure. Treat these as **previously saved results**, not independently audited estimates.
+
+The lowest recorded RMSE per state in these three metric files is:
+
+| State | Lowest recorded RMSE |
+|---|---|
+| AM | LSTM |
+| BA | LSTM |
+| GO | DLinear |
+| RS | LSTM |
+| SP | DLinear |
+
+These are within-state comparisons only. Raw RMSE and MAE are scale-dependent, so values should not be compared directly across states with very different case counts. The tables and figures under `results/` visualise the supplied metrics.
+
+## Repository structure
 
 ```text
 .
 ├── Brazil_Final_Dataset.csv
-├── data_visualisations.py
-├── dlinear_model.py
-├── lstm_model.py
-├── transformer_model.py
-├── ensemble_pairwise_models.py
-├── stacking_all_three.py
-├── stacking_lstm_dlinear.py
-├── stacking_lstm_transformer.py
-├── stacking_transformer_dlinear.py
-├── lagged_correlation_analysis.py
-├── sensitivity_analysis.py
-├── merge_datasets.py
-├── monthly_cases.py
-├── normalize_data.py
+├── data/                         # Additional data inputs, if supplied
+├── docs/
+│   ├── METHODOLOGY.md
+│   ├── REPRODUCIBILITY.md
+│   └── RESULTS_NOTES.md
 ├── results/
 │   ├── figures/
 │   └── tables/
-├── docs/
+├── data_visualisations.py
+├── validate_dataset.py
+├── merge_datasets.py
+├── monthly_cases.py
+├── normalize_data.py
+├── lstm_model.py
+├── transformer_model.py
+├── dlinear_model.py
+├── ensemble_pairwise_models.py
+├── stacking_*.py
+├── lagged_correlation_analysis.py
+├── sensitivity_analysis.py
 ├── requirements.txt
-└── .gitignore
+└── CHANGELOG.md
 ```
 
-The original scripts are kept at the repository root to avoid breaking their existing relative file paths. Some scripts expect additional files or folders (for example, train/validation/test CSVs, prediction CSVs, or source datasets) that were not present in the uploaded archive. See `docs/REPRODUCIBILITY.md`.
+## Setup
 
-## Quick start
-
-Python 3.10–3.11 is a sensible starting point. PyTorch installation can vary by operating system and hardware; use the official PyTorch installation selector if the standard package install is unsuitable.
+Python 3.10–3.11 is a practical starting point. PyTorch installation can depend on operating system and hardware. For a compatible CPU/GPU build, use the [official PyTorch installation selector](https://pytorch.org/get-started/locally/).
 
 ```bash
 git clone https://github.com/sylashahid23/dengue-forecasting-brazil.git
 cd dengue-forecasting-brazil
 
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # macOS/Linux
+# .venv\Scripts\activate       # Windows PowerShell
 
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Run the data validation and descriptive visualisation scripts:
+Validate the included dataset:
 
 ```bash
 python validate_dataset.py
+```
+
+Generate the descriptive plots:
+
+```bash
 python data_visualisations.py
 ```
 
-The modelling scripts are standalone research scripts and should be run only after their expected inputs and output directories have been prepared. They may require substantial training time.
+The original model scripts are standalone experiments. Some require intermediate files or prediction outputs that are not included in the current repository snapshot. Review [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) before attempting to run the full workflow.
 
-## Modelling approach
+## Limitations and next steps
 
-- **LSTM:** recurrent neural network for sequential dependencies.
-- **Transformer:** attention-based sequence model.
-- **DLinear:** decomposition-based linear forecasting architecture.
-- **Ensembles:** pairwise and stacked combinations of model predictions.
-- **Lagged correlation:** Pearson correlations between climate variables shifted by 0–3 months and dengue cases, separately by state.
-- **Sensitivity analysis:** compares supplied model prediction errors under the specified observation-exclusion scenario.
+- Confirm and cite the original dengue and climate data sources, case definition, climate units and aggregation method.
+- Record the exact train/validation/test dates and forecast horizon consistently across every model.
+- Save prediction-level outputs (`state`, `year_month`, `actual`, `predicted`, `model`) so all metrics can be recalculated on the same held-out period.
+- Verify that ensemble meta-models are trained on out-of-sample base-model predictions to avoid leakage.
+- Add a seasonal-naïve benchmark and consider scale-aware metrics for comparisons across states.
+- Review temporal dependence, seasonality and multiple testing in lagged-correlation analyses.
+- Record random seeds, model hyperparameters, package versions and hardware.
+- Do not claim a validated early-warning system without external and prospective validation.
 
-See `docs/METHODOLOGY.md` for the workflow and methodological cautions.
+## Citation and licensing
 
-## Current recorded results
-
-The included baseline metric files show that the model with the lowest supplied RMSE differs by state:
-
-| State | Lowest recorded RMSE model |
-|---|---|
-| AM | LSTM |\n| BA | LSTM |\n| GO | DLINEAR |\n| RS | LSTM |\n| SP | DLINEAR |
-
-This is a descriptive comparison of the provided metric CSVs only. It is not evidence that one architecture is universally superior. See the state-level metric table and charts in `results/`.
-
-## Important limitations and next steps
-
-- Confirm provenance, definitions and units for all dataset variables.
-- Add the source datasets and documented preprocessing steps if they may legally be redistributed.
-- Record the exact train/validation/test periods, forecast horizon and evaluation protocol.
-- Save prediction-level outputs with state, timestamp, actual and predicted values.
-- Report uncertainty and use suitable temporal validation; avoid random train/test splitting for time series.
-- Compare against simple baselines (for example, seasonal naïve) before claiming deep-learning improvement.
-- Review lagged-correlation multiple testing and temporal dependence before interpreting p-values.
-- Document package versions, hardware, random seeds and model hyperparameters.
-- Do not describe the work as a validated early-warning system without external and prospective validation.
-
-## Citation
-
-If you use this repository, cite the repository URL and include the dataset/source citations once the original data sources and study authorship details have been confirmed. Do not invent a publication reference.
-
-## License
-
-The repository includes an MIT license template. Confirm that you own or have permission to license the code and redistribute the data before making the repository public. The dataset may have separate terms from the code.
+Cite this repository and the original data sources in any downstream work. The source data citations and ownership/redistribution terms should be added once confirmed. The repository's code license does not automatically grant permission to redistribute third-party data.
