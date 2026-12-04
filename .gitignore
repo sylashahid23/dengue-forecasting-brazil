@@ -1,0 +1,32 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Jupyter and editor state
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# Trained model artifacts (store selectively if intentionally published)
+*.pt
+*.pth
+*.ckpt
+*.pkl
+
+# Local logs and temporary files
+*.log
+*.tmp
+
+# Keep the curated results/ figures and tables tracked.
+# Do not commit private, restricted, or personally identifiable data.
