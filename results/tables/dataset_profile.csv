@@ -1,0 +1,8 @@
+metric,value
+Rows,600
+States,5
+Unique months per state,120
+Start month,2015-01-01
+End month,2024-12-01
+Missing cells,0
+Duplicate state-month keys,0
