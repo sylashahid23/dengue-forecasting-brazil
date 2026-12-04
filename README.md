@@ -1,5 +1,7 @@
 # Dengue Forecasting in Brazil
 
+![Dataset validation](https://github.com/sylashahid23/dengue-forecasting-brazil/actions/workflows/validate-data.yml/badge.svg)
+
 **Time-series forecasting · Deep learning · Climate covariates · Ensemble learning**
 
 This repository explores monthly dengue case forecasting across five Brazilian states (AM, BA, GO, RS and SP), using dengue counts and climate variables. The original modelling scripts include LSTM, Transformer and DLinear approaches, plus pairwise and stacked ensemble experiments.
@@ -29,6 +31,20 @@ The included `Brazil_Final_Dataset.csv` has 600 rows and six columns:
 | `precipitation` | Precipitation measure; source and unit need confirmation |
 
 The file contains five states and 120 monthly observations per state, covering January 2015–December 2024. Before interpreting the data as a fully documented research dataset, confirm the original data sources, case definition, measurement units, spatial aggregation, missing-data handling and redistribution permissions.
+
+## Exploratory visualisations
+
+### Monthly dengue cases by state
+
+![Monthly dengue cases by state](results/figures/monthly_cases_by_state.png)
+
+### Recorded model error comparison
+
+These figures display the RMSE and MAE values in the supplied model metric CSVs. They are recorded outputs, not independently regenerated estimates.
+
+![RMSE by state](results/figures/rmse_by_state.png)
+
+![MAE by state](results/figures/mae_by_state.png)
 
 ## Models and analyses
 
@@ -96,7 +112,7 @@ cd dengue-forecasting-brazil
 
 python -m venv .venv
 source .venv/bin/activate        # macOS/Linux
-# .venv\Scripts\activate       # Windows PowerShell
+# .venv\\Scripts\\activate       # Windows PowerShell
 
 python -m pip install --upgrade pip
 pip install -r requirements.txt
